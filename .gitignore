@@ -1,0 +1,10 @@
+.venv/
+.airflow/
+data/
+dbt/target/
+dbt/logs/
+dbt/*.duckdb
+dbt/*.duckdb.wal
+__pycache__/
+.streamlit/secrets.toml
+.env
