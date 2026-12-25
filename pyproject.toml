@@ -4,18 +4,12 @@ version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
 authors = [
-    { name = "Jofin F Archbald", email = "jofinfab@gmail.com" }
+    { name = "Jofin F Archbald"}
 ]
-requires-python = ">=3.12"
+requires-python = ">=3.13"
 dependencies = [
     "dbt-core==1.12.8",
     "dbt-duckdb==1.11.1",
     "duckdb==2.0.1",
+    "google-genai>=3.12.0",
 ]
-
-[project.scripts]
-grid-demand-project = "grid_demand_project:main"
-
-[build-system]
-requires = ["uv_build>=0.14.0,<0.15.0"]
-build-backend = "uv_build"
