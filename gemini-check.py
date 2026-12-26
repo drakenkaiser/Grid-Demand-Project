@@ -82,8 +82,15 @@ def checker_functions_global():
             print(f"saved response for question {number}")
             if number % 2 == 0: time.sleep(2)
 
+def read_data():
+    URL = "https://raw.githubusercontent.com/HalcyonVector/Grid-Sentinel/main/Dataset/study3_states.csv"
+    conn = duckdb.connect()
+    conn.execute(f"create table demand as select * from read_csv_auto('{URL}', sample_size=-1)")
+    conn.execute("set enable_external_access = false")
+    conn.execute("set lock_configuration = true")
+    return conn
 
-def generate_SQL(query):
+def generate_SQL(conn, query):
     """
     Function that takes in query and send the SQL response.
     """
@@ -129,6 +136,6 @@ def generate_SQL(query):
 
 
 if __name__ == "__main__":
-    print(generate_SQL("which state has the highest demand?"))
-    ...
+    conn = read_data()
+    print(generate_SQL(conn, "which state has the highest demand?"))
 
