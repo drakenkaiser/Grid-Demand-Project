@@ -2,7 +2,9 @@
 
 # ⚡ India Grid Demand
 
-**Ask India's power grid a question. Get an answer you can check.**
+**Conversational analytics: ask your data a question, get an answer you can check.**
+
+Built on India's daily electricity demand.
 
 ![Python](https://img.shields.io/badge/Python-3.13-123456?logo=python&logoColor=white)
 ![DuckDB](https://img.shields.io/badge/DuckDB-2.0-123456?logo=duckdb&logoColor=white)
@@ -10,7 +12,7 @@
 ![Streamlit](https://img.shields.io/badge/Streamlit-1.69-123456?logo=streamlit&logoColor=white)
 ![Gemini](https://img.shields.io/badge/Gemini-API-123456?logo=googlegemini&logoColor=white)
 
-[Story](#-the-story) · [Features](#-what-you-can-do) · [How it works](#-how-it-works) · [Run it](#-run-it-yourself) · [Limits](#-honest-limits)
+[Why](#-why-conversational-analytics) · [Features](#-what-you-can-do) · [How it works](#-how-it-works) · [Run it](#-run-it-yourself) · [Limits](#-honest-limits)
 
 ![App screenshot](https://github.com/drakenkaiser/Grid-Demand-Project/blob/main/docs/Screenshot.png)
 
@@ -18,15 +20,19 @@
 
 ---
 
-## 📖 The story
+## 💬 Why conversational analytics?
 
-🔌 **Every day, India's states draw a huge amount of electricity.** Grid operators publish it in daily reports.
+🚧 **Most people with questions don't write SQL.** They wait for someone to build a report, or settle for a dashboard that answers only what it was built for.
 
-🤔 **Then a simple question comes up:** *which state used the most last year?* Answering it means finding the data, cleaning it and writing SQL.
+🔄 **Every new question starts that wait again.** "Which state used the most?" leads to "and during summer?", and each one is another request.
 
-💬 **So this project lets you just ask.** Type the question in plain English. Gemini writes the SQL, DuckDB runs it, and you see the answer.
+🗣️ **Conversational AI changes how we ask.** You type the question the way you would say it. The AI turns it into a query, and you get a sentence, a chart or a table.
 
-🔍 **But AI can be wrong.** So every data answer shows its SQL, and every typed query is checked before it runs.
+🤝 **That helps both sides.** More people can explore data themselves, and analysts can spend more time on the harder problems.
+
+🔍 **It only works if you can trust it.** AI can be wrong, so this project shows the SQL, checks typed queries before running them, and says when it cannot answer.
+
+⚡ **The example here is India's power grid,** using daily electricity demand by state.
 
 ## ✨ What you can do
 
@@ -137,7 +143,7 @@ uv run streamlit run app.py
 
 **MU** is million units (1 MU = 1 GWh), a measure of energy. **MW** is megawatts, a measure of power.
 
-## Data
+## 🙏 Data
 
 [Grid-Sentinel](https://github.com/HalcyonVector/Grid-Sentinel) by Halcyon Vector, compiled from NLDC / Grid-India reports. The data is licensed CC BY-SA 4.0.
 
