@@ -1,0 +1,7 @@
+grid:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: grid.duckdb
+      threads: 2

@@ -1,0 +1,13 @@
+name: grid
+version: "1.0"
+profile: grid
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+
+models:
+  grid:
+    +materialized: table
+    +persist_docs:
+      relation: true
+      columns: true

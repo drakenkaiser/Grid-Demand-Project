@@ -1,0 +1,75 @@
+version: 2
+
+seeds:
+  - name: entities
+    description: One row per name in the data, saying what kind of entity it is.
+    columns:
+      - name: state
+        description: Name as it appears in the source data.
+        data_tests: [not_null, unique]
+      - name: entity_type
+        description: state, union_territory, utility, railways, bulk_consumer or industry.
+        data_tests: [not_null]
+
+models:
+  - name: stg_demand
+    description: One row per state or grid entity per day.
+    columns:
+      - name: date
+        description: Calendar date of the reading.
+        data_tests: [not_null]
+      - name: region
+        description: Grid region. NR north, WR west, SR south, ER east, NER north-east.
+      - name: state
+        description: State, union territory or grid entity name.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('entities')
+                field: state
+              config:
+                severity: warn
+      - name: max_demand_met_mw
+        description: Highest power supplied at one moment that day, in MW. Do not add across states.
+      - name: shortage_max_demand_mw
+        description: Shortfall at the time of maximum demand, in MW.
+      - name: energy_met_mu
+        description: Energy supplied over the day, in million units (MU). Can be added up.
+      - name: drawal_schedule_mu
+        description: Energy planned to be drawn from the grid, in MU.
+      - name: od_ud_mu
+        description: Energy drawn above (positive) or below (negative) the plan, in MU.
+      - name: max_od_mw
+        description: Largest overdrawal at one moment, in MW.
+      - name: energy_shortage_mu
+        description: Energy wanted but not supplied, in MU.
+      - name: max_ace_mw
+        description: Not described by the source. Possibly area control error, in MW.
+
+  - name: fct_demand_daily
+    description: One row per state or entity per day. Use for single days and daily patterns.
+    columns:
+      - name: entity_type
+        description: state, union_territory, utility, railways, bulk_consumer or industry.
+        data_tests: [not_null]
+      - name: is_weekend
+        description: True for Saturday and Sunday.
+      - name: energy_7day_avg_mu
+        description: Average daily energy over the last 7 calendar days, in MU.
+
+  - name: fct_demand_monthly
+    description: One row per state or entity per month. Use for monthly and yearly trends.
+    columns:
+      - name: month
+        description: First day of the month.
+      - name: days_with_data
+        description: Number of days with rows. Lower values mean an incomplete month.
+      - name: total_energy_mu
+        description: Energy supplied in the month, in MU.
+      - name: avg_daily_energy_mu
+        description: Average energy per day, in MU.
+      - name: peak_demand_mw
+        description: Highest daily peak in the month, in MW. Do not add across states.
+      - name: total_shortage_mu
+        description: Energy wanted but not supplied in the month, in MU.

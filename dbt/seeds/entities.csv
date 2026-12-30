@@ -1,0 +1,50 @@
+state,entity_type
+Andhra Pradesh,state
+Arunachal Pradesh,state
+Assam,state
+Bihar,state
+Chhattisgarh,state
+Goa,state
+Gujarat,state
+Haryana,state
+HP,state
+Jharkhand,state
+Karnataka,state
+Kerala,state
+MP,state
+Maharashtra,state
+Manipur,state
+Meghalaya,state
+Mizoram,state
+Nagaland,state
+Odisha,state
+Punjab,state
+Rajasthan,state
+Sikkim,state
+Tamil Nadu,state
+Telangana,state
+Tripura,state
+UP,state
+Uttarakhand,state
+West Bengal,state
+Chandigarh,union_territory
+Delhi,union_territory
+J&K(UT) & Ladakh(UT),union_territory
+Puducherry,union_territory
+DD,union_territory
+DNH,union_territory
+DNHDDPDCL,union_territory
+DVC,utility
+Railways_ER ISTS,railways
+Railways_NR ISTS,railways
+Bulk Consumer_ER ISTS,bulk_consumer
+Bulk Consumer_NER ISTS,bulk_consumer
+Bulk Consumer_NR ISTS,bulk_consumer
+Bulk Consumer_SR ISTS,bulk_consumer
+Bulk Consumer_WR ISTS,bulk_consumer
+AMNSIL,industry
+BALCO,industry
+Essar steel,industry
+Hindustan Zinc,industry
+RIL JAMNAGAR,industry
+Welspun,industry
