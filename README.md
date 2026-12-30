@@ -12,7 +12,7 @@
 
 [Story](#-the-story) · [Features](#-what-you-can-do) · [How it works](#-how-it-works) · [Run it](#-run-it-yourself) · [Limits](#-honest-limits)
 
-![App screenshot](docs/screenshot.png)
+![App screenshot](https://github.com/drakenkaiser/Grid-Demand-Project/blob/main/docs/Screenshot.png)
 
 </div>
 
